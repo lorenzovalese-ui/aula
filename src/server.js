@@ -1,6 +1,6 @@
 import express from 'express';
 import pacote from '../package.json' with { type: 'json' };
-import { listarLutadores } from './lutadores.js';
+import lutadoresRouter, {lutadores} from './routes/lutadores.js'
 
 const app = express();
 const PORTA = 3000;
@@ -10,6 +10,8 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.send(`Nossa Home Page: ${pacote.name} ${pacote.version}`);
 });
+
+app.use('/lutadores', lutadoresRouter)
 
 // Rota lutadores
 app.get('/lutadores', async (req, res) => {
